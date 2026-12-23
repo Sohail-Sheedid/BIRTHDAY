@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Amira! ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (elegant serif) + Plus Jakarta Sans (clean modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            night: '#0b0812',
+            roseGlow: '#f4a7b9',
+            champagne: '#f3d5a5',
+            blush: '#e88da4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #0b0812;
+      --rose: #f4a7b9;
+      --champagne: #f3d5a5;
+      --glass-bg: rgba(255, 240, 245, 0.045);
+      --glass-border: rgba(244, 167, 185, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-deep);
+      color: #fdf6f8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Animated Ambient Glowing Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, rgba(244, 167, 185, 0.65), transparent 70%);
+      top: -10%;
+      left: -10%;
+    }
+    .orb-2 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 460px;
+      max-height: 460px;
+      background: radial-gradient(circle, rgba(243, 213, 165, 0.45), transparent 70%);
+      bottom: 5%;
+      right: -8%;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 30vw;
+      height: 30vw;
+      max-width: 380px;
+      max-height: 380px;
+      background: radial-gradient(circle, rgba(167, 120, 210, 0.35), transparent 70%);
+      top: 45%;
+      left: 35%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -24px) scale(1.08); }
+      100% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* Subtle twinkling stars canvas */
+    #starsCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #starsCanvas { z-index: 1; }
+    #confettiCanvas { z-index: 90; }
+
+    /* Glassmorphism utility */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #fff5f7 0%, #f4a7b9 48%, #f3d5a5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Opening Gift Overlay */
+    #giftOverlay {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+    #giftOverlay.opened {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pulse {
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 18px rgba(244, 167, 185, 0.35)); }
+      50% { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 0 32px rgba(243, 213, 165, 0.55)); }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      height: 170px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(244, 167, 185, 0.18), rgba(243, 213, 165, 0.14));
+      border: 1px solid rgba(243, 213, 165, 0.35);
+    }
+
+    /* Birthday Cake & Candle Flame */
+    .candle-flame {
+      width: 14px;
+      height: 24px;
+      background: radial-gradient(ellipse at 50% 75%, #fff9db 0%, #ffd166 45%, #f77f00 85%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px #ffd166, 0 0 36px rgba(247, 127, 0, 0.65);
+      transform-origin: center bottom;
+      animation: flicker 0.18s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1, 1) rotate(-2deg); opacity: 0.95; }
+      100% { transform: scale(1.06, 0.94) rotate(2deg); opacity: 1; }
+    }
+    .candle-flame.out {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+      animation: none;
+      pointer-events: none;
+    }
+
+    /* Smoke puff when candle is blown out */
+    .smoke-puff {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      filter: blur(4px);
+      opacity: 0;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .smoke-puff.puff {
+      animation: riseSmoke 1.4s ease-out forwards;
+    }
+    @keyframes riseSmoke {
+      0% { opacity: 0.7; transform: translate(-50%, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-40%, -44px) scale(2.4); }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0812; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(244, 167, 185, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(244, 167, 185, 0.55);
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-roseGlow/30 selection:text-white">
+
+  <!-- Ambient Background Layers -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <canvas id="starsCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- =========================================================
+       1. OPENING CURTAIN / "TAP TO OPEN YOUR GIFT" OVERLAY
+       ========================================================= -->
+  <div
+    id="giftOverlay"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center bg-[#0b0812]/95 backdrop-blur-xl"
+  >
+    <div class="relative flex flex-col items-center max-w-md w-full">
+      <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-champagne/80 mb-6 font-medium">
+        A Special Delivery For Amira
+      </p>
+
+      <!-- Glowing Interactive Gift / Envelope Icon -->
+      <button
+        id="openGiftBtn"
+        type="button"
+        aria-label="Tap to open your birthday gift"
+        class="group relative focus:outline-none envelope-pulse cursor-pointer mb-8"
+      >
+        <div class="w-44 h-32 sm:w-52 sm:h-36 rounded-2xl glass-card border border-roseGlow/40 flex flex-col items-center justify-center relative overflow-hidden transition-transform duration-500 group-hover:scale-105">
+          <!-- Envelope flap SVG -->
+          <svg class="w-full h-full absolute inset-0 opacity-70" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0L100 80L200 0" stroke="url(#envGrad)" stroke-width="2" />
+            <path d="M0 140L72 68M200 140L128 68" stroke="rgba(244,167,185,0.22)" stroke-width="1.5" />
+            <defs>
+              <linearGradient id="envGrad" x1="0" y1="0" x2="200" y2="80" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f4a7b9" />
+                <stop offset="1" stop-color="#f3d5a5" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <!-- Wax seal -->
+          <div class="relative z-10 w-12 h-12 rounded-full bg-gradient-to-br from-roseGlow to-champagne shadow-lg flex items-center justify-center text-[#1a1019] font-serif font-bold text-lg">
+            A
+          </div>
+        </div>
+      </button>
+
+      <h2 class="font-serif text-2xl sm:text-3xl text-white mb-3">
+        A little surprise is waiting for you
+      </h2>
+      <p class="text-sm text-rose-100/65 mb-8">
+        Turn your sound on for the full experience ✨
+      </p>
+
+      <button
+        id="openGiftTextBtn"
+        type="button"
+        class="px-8 py-3.5 rounded-full bg-gradient-to-r from-roseGlow via-blush to-champagne text-[#180d14] font-semibold text-sm tracking-wide shadow-[0_10px_35px_rgba(244,167,185,0.35)] hover:shadow-[0_14px_42px_rgba(243,213,165,0.45)] transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+      >
+        Tap to Open Your Gift ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Music Toggle Button (Web Audio API gentle birthday melody) -->
+  <button
+    id="musicToggleBtn"
+    type="button"
+    aria-label="Toggle birthday music"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-2.5 rounded-full glass-card border border-roseGlow/30 text-xs sm:text-sm font-medium text-rose-100/90 hover:border-champagne/60 transition-all duration-300 shadow-lg cursor-pointer"
+  >
+    <span id="musicIcon" class="text-base">🎵</span>
+    <span id="musicLabel" class="hidden sm:inline">Play Melody</span>
+  </button>
+
+  <!-- Main Page Content -->
+  <main class="relative z-10 w-full">
+
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center relative">
+      <div class="max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs uppercase tracking-[0.22em] text-champagne mb-7">
+          <span>✦</span>
+          <span>Celebrating You Today</span>
+          <span>✦</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.12] tracking-tight mb-6">
+          Happy Birthday,<br />
+          <span class="text-gradient italic">Amira! ✨</span>
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-rose-100/75 max-w-xl mx-auto leading-relaxed mb-10 font-light">
+          Here’s to celebrating one of the warmest, brightest, and most wonderful people out there.
+        </p>
+
+        <a
+          href="#letter"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full glass-card border border-roseGlow/40 text-sm font-medium text-white hover:bg-roseGlow/15 hover:border-champagne/60 transition-all duration-300 hover:-translate-y-0.5"
+        >
+          <span>Read Your Birthday Note</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE BIRTHDAY CARD / LETTER SECTION
+         (Edit the message inside the <div id="letterContent"> below)
+         ========================================================= -->
+    <section id="letter" class="py-24 px-6">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.26em] text-roseGlow mb-2">From the Heart</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-white">A Little Note for You</h2>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+          <!-- Subtle corner shimmer -->
+          <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-roseGlow/15 to-transparent rounded-bl-full pointer-events-none"></div>
+
+          <div class="font-serif italic text-xl sm:text-2xl text-champagne mb-6">
+            Dear Amira,
+          </div>
+
+          <!-- EDITABLE LETTER TEXT -->
+          <div id="letterContent" class="space-y-5 text-rose-50/85 text-sm sm:text-base leading-relaxed font-light">
+            <p>
+              Happy Birthday! I wanted to make a small, quiet corner of the internet just for you
+              today—to celebrate the genuinely wonderful person you are.
+            </p>
+            <p>
+              Even without knowing every chapter of your story, your kindness, positive energy,
+              and warmth are easy to appreciate. You have a way of making the space around you
+              feel a little brighter just by being yourself.
+            </p>
+            <p>
+              I hope this new year brings you soft mornings, unforgettable laughs, quiet peace,
+              and every single dream you’ve been wishing for. You deserve nothing less than the very best.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-roseGlow/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-rose-100/50">With warmest wishes,</p>
+              <!-- EDIT YOUR NAME HERE -->
+              <p class="font-serif italic text-xl text-roseGlow mt-1">Someone wishing you the best ✨</p>
+            </div>
+            <span class="text-xs text-champagne/70 tracking-wide">P.S. Don’t forget to blow out the candles below 🎂</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. INTERACTIVE FLIP CARDS
+         ========================================================= -->
+    <section id="reasons" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <p class="text-xs uppercase tracking-[0.26em] text-roseGlow mb-2">Tap Each Card to Reveal</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-white">Little Things That Make You Awesome</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 1">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-3">☀️</span>
+                <h3 class="font-serif text-lg text-champagne">Your Energy</h3>
+                <p class="text-xs text-rose-100/50 mt-2">Tap to flip</p>
+              </div>
+              <div class="flip-back">
+                <p class="text-sm text-rose-50/90 leading-relaxed">
+                  You bring a calm, uplifting energy that makes conversations and days effortlessly brighter.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 2">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-3">🤍</span>
+                <h3 class="font-serif text-lg text-champagne">Your Kindness</h3>
+                <p class="text-xs text-rose-100/50 mt-2">Tap to flip</p>
+              </div>
+              <div class="flip-back">
+                <p class="text-sm text-rose-50/90 leading-relaxed">
+                  The way you show genuine kindness and respect to people around you never goes unnoticed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 3">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-3">✨</span>
+                <h3 class="font-serif text-lg text-champagne">Your Authenticity</h3>
+                <p class="text-xs text-rose-100/50 mt-2">Tap to flip</p>
+              </div>
+              <div class="flip-back">
+                <p class="text-sm text-rose-50/90 leading-relaxed">
+                  You’re simply and unapologetically yourself—and that’s honestly one of the best things about any person.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 4">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-3">🌸</span>
+                <h3 class="font-serif text-lg text-champagne">Good Vibes Only</h3>
+                <p class="text-xs text-rose-100/50 mt-2">Tap to flip</p>
+              </div>
+              <div class="flip-back">
+                <p class="text-sm text-rose-50/90 leading-relaxed">
+                  Your sense of humor and lightheartedness always add a spark of fun to any moment.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 5">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-3">🌟</span>
+                <h3 class="font-serif text-lg text-champagne">Your Ambition</h3>
+                <p class="text-xs text-rose-100/50 mt-2">Tap to flip</p>
+              </div>
+              <div class="flip-back">
+                <p class="text-sm text-rose-50/90 leading-relaxed">
+                  Watching a driven human go after their goals with grace is genuinely inspiring.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 6">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-3">🎉</span>
+                <h3 class="font-serif text-lg text-champagne">Here’s to You</h3>
+                <p class="text-xs text-rose-100/50 mt-2">Tap to flip</p>
+              </div>
+              <div class="flip-back">
+                <p class="text-sm text-rose-50/90 leading-relaxed">
+                  Wishing you a year filled with peace, happy surprises, and everything good you deserve.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. INTERACTIVE "MAKE A WISH" BIRTHDAY CAKE
+         ========================================================= -->
+    <section id="wish" class="py-24 px-6">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <div class="glass-card rounded-3xl p-8 sm:p-12">
+          <p class="text-xs uppercase tracking-[0.26em] text-champagne mb-2">Interactive Moment</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-white mb-3">Make a Wish, Amira</h2>
+          <p id="cakeInstruction" class="text-sm text-rose-100/70 mb-10">
+            Close your eyes, make a wish, and tap each glowing candle to blow it out!
+          </p>
+
+          <!-- Cake Container -->
+          <div class="relative flex flex-col items-center justify-end mx-auto w-64 sm:w-72 pt-14 pb-2 select-none">
+
+            <!-- Candles Row -->
+            <div class="flex items-end justify-center gap-7 sm:gap-9 mb-[-4px] z-20">
+              <!-- Candle 1 -->
+              <button type="button" class="candle-btn group relative flex flex-col items-center focus:outline-none cursor-pointer" aria-label="Blow out candle 1">
+                <div class="smoke-puff"></div>
+                <div class="candle-flame mb-1"></div>
+                <div class="w-1 h-2 bg-gray-800"></div>
+                <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-roseGlow via-blush to-champagne shadow-inner"></div>
+              </button>
+
+              <!-- Candle 2 (Center taller) -->
+              <button type="button" class="candle-btn group relative flex flex-col items-center focus:outline-none cursor-pointer" aria-label="Blow out candle 2">
+                <div class="smoke-puff"></div>
+                <div class="candle-flame mb-1"></div>
+                <div class="w-1 h-2 bg-gray-800"></div>
+                <div class="w-3.5 h-16 rounded-t-md bg-gradient-to-b from-champagne via-roseGlow to-blush shadow-inner"></div>
+              </button>
+
+              <!-- Candle 3 -->
+              <button type="button" class="candle-btn group relative flex flex-col items-center focus:outline-none cursor-pointer" aria-label="Blow out candle 3">
+                <div class="smoke-puff"></div>
+                <div class="candle-flame mb-1"></div>
+                <div class="w-1 h-2 bg-gray-800"></div>
+                <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-roseGlow via-blush to-champagne shadow-inner"></div>
+              </button>
+            </div>
+
+            <!-- Cake Top Layer -->
+            <div class="relative w-44 sm:w-52 h-14 rounded-t-2xl bg-gradient-to-r from-[#f8d7df] via-[#fff2f5] to-[#f3d5a5] shadow-md z-10 overflow-hidden">
+              <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-r from-[#f4a7b9]/50 to-[#e88da4]/50 rounded-t-xl"></div>
+              <!-- Frosting drips -->
+              <div class="flex justify-around w-full">
+                <div class="w-5 h-6 bg-[#fff5f7] rounded-b-full"></div>
+                <div class="w-4 h-8 bg-[#fff5f7] rounded-b-full"></div>
+                <div class="w-6 h-5 bg-[#fff5f7] rounded-b-full"></div>
+                <div class="w-4 h-7 bg-[#fff5f7] rounded-b-full"></div>
+                <div class="w-5 h-5 bg-[#fff5f7] rounded-b-full"></div>
+              </div>
+            </div>
+
+            <!-- Cake Bottom Layer -->
+            <div class="relative w-56 sm:w-64 h-16 rounded-t-xl rounded-b-2xl bg-gradient-to-r from-[#3a1f2f] via-[#4e283e] to-[#3a1f2f] border-t-4 border-[#f4a7b9]/70 shadow-xl flex items-center justify-center">
+              <div class="w-full h-1.5 bg-gradient-to-r from-transparent via-champagne/70 to-transparent"></div>
+            </div>
+
+            <!-- Cake Plate -->
+            <div class="w-64 sm:w-72 h-3.5 rounded-full bg-gradient-to-r from-transparent via-rose-100/40 to-transparent mt-1 shadow-lg"></div>
+          </div>
+
+          <!-- Hidden Wish Reveal Message -->
+          <div id="wishMessage" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-roseGlow/15 to-champagne/15 border border-champagne/30">
+            <p class="font-serif italic text-xl sm:text-2xl text-champagne mb-2">
+              Happy Birthday, Amira! 🎉
+            </p>
+            <p class="text-sm text-rose-50/90 leading-relaxed">
+              Your wish is locked in. May every good thing you’re hoping for find its way to you this year!
+            </p>
+          </div>
+
+          <!-- Blow All / Relight Controls -->
+          <div class="mt-8 flex items-center justify-center gap-3">
+            <button
+              id="blowAllBtn"
+              type="button"
+              class="px-6 py-2.5 rounded-full bg-gradient-to-r from-roseGlow to-champagne text-[#180d14] font-semibold text-xs sm:text-sm hover:opacity-95 transition cursor-pointer shadow-lg"
+            >
+              Blow Out All Candles ✨
+            </button>
+            <button
+              id="relightBtn"
+              type="button"
+              class="hidden px-6 py-2.5 rounded-full glass-card border border-roseGlow/30 text-rose-100 text-xs sm:text-sm hover:border-champagne/50 transition cursor-pointer"
+            >
+              Relight Candles
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. FOOTER
+         ========================================================= -->
+    <footer class="py-12 px-6 text-center border-t border-roseGlow/10">
+      <p class="font-serif italic text-lg text-roseGlow/90">Happy Birthday, Amira! ✨</p>
+      <p class="text-xs text-rose-100/40 mt-2">Wishing you a great day and an awesome year ahead.</p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================
+       1. TWINKLING STARS BACKGROUND (Canvas)
+       ========================================================= */
+    const starsCanvas = document.getElementById('starsCanvas');
+    const starsCtx = starsCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeStars() {
+      starsCanvas.width = window.innerWidth;
+      starsCanvas.height = window.innerHeight;
+      const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * starsCanvas.width,
+        y: Math.random() * starsCanvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        alpha: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.015 + 0.005,
+        phase: Math.random() * Math.PI * 2,
+      }));
+    }
+
+    function drawStars(time) {
+      starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      for (const s of stars) {
+        const twinkle = s.alpha * (0.55 + 0.45 * Math.sin(time * s.speed * 0.1 + s.phase));
+        starsCtx.beginPath();
+        starsCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        starsCtx.fillStyle = `rgba(255, 240, 245, ${twinkle.toFixed(3)})`;
+        starsCtx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', resizeStars);
+    resizeStars();
+    requestAnimationFrame(drawStars);
+
+    /* =========================================================
+       2. VANILLA JS CANVAS CONFETTI BURST
+       ========================================================= */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(amount = 110) {
+      const colors = ['#f4a7b9', '#f3d5a5', '#fff5f7', '#e88da4', '#d4a5ff', '#ffd166'];
+      for (let i = 0; i < amount; i++) {
+        confettiPieces.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 180,
+          y: window.innerHeight * 0.45 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -(Math.random() * 10 + 4),
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.24,
+          alpha: 1,
+          decay: Math.random() * 0.008 + 0.006,
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        requestAnimationFrame(updateConfetti);
+      }
+    }
+
+    function updateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter((p) => p.alpha > 0.02);
+
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rotation += p.rotSpeed;
+        p.alpha -= p.decay;
+
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        confettiCtx.restore();
+      }
+
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(updateConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    /* =========================================================
+       3. GENTLE WEB AUDIO API BIRTHDAY MELODY BOX
+       (Zero external MP3 files required!)
+       ========================================================= */
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+
+    // Simple gentle music-box "Happy Birthday" melody (frequency in Hz, duration in beats)
+    const melody = [
+      [261.63, 0.7], [261.63, 0.3], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+      [261.63, 0.7], [261.63, 0.3], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+      [261.63, 0.7], [261.63, 0.3], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 2],
+      [466.16, 0.7], [466.16, 0.3], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.2],
+    ];
+
+    function playNote(freq, duration) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function loopMelody() {
+      if (!isPlaying) return;
+      let offsetMs = 0;
+      const tempoMs = 460;
+
+      melody.forEach(([freq, beats]) => {
+        setTimeout(() => {
+          if (isPlaying) playNote(freq, (beats * tempoMs) / 1000 * 1.15);
+        }, offsetMs);
+        offsetMs += beats * tempoMs;
+      });
+
+      melodyTimer = setTimeout(loopMelody, offsetMs + 600);
+    }
+
+    function startMusic() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        musicIcon.textContent = '🔊';
+        musicLabel.textContent = 'Pause Melody';
+        loopMelody();
+      } catch (err) {
+        console.warn('Audio playback not supported:', err);
+      }
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      musicIcon.textContent = '🎵';
+      musicLabel.textContent = 'Play Melody';
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    /* =========================================================
+       4. OPENING "TAP TO OPEN YOUR GIFT" OVERLAY
+       ========================================================= */
+    const giftOverlay = document.getElementById('giftOverlay');
+    const openGiftBtn = document.getElementById('openGiftBtn');
+    const openGiftTextBtn = document.getElementById('openGiftTextBtn');
+
+    function openGift() {
+      giftOverlay.classList.add('opened');
+      launchConfetti(120);
+      startMusic();
+    }
+
+    openGiftBtn.addEventListener('click', openGift);
+    openGiftTextBtn.addEventListener('click', openGift);
+
+    /* =========================================================
+       5. SCROLL REVEAL OBSERVER
+       ========================================================= */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+
+    /* =========================================================
+       6. FLIP CARDS (Click + Keyboard)
+       ========================================================= */
+    document.querySelectorAll('.flip-card').forEach((card) => {
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('flipped');
+        }
+      });
+    });
+
+    /* =========================================================
+       7. INTERACTIVE BIRTHDAY CAKE & CANDLES
+       ========================================================= */
+    const candleBtns = document.querySelectorAll('.candle-btn');
+    const blowAllBtn = document.getElementById('blowAllBtn');
+    const relightBtn = document.getElementById('relightBtn');
+    const wishMessage = document.getElementById('wishMessage');
+    const cakeInstruction = document.getElementById('cakeInstruction');
+
+    function checkAllCandlesOut() {
+      const remaining = document.querySelectorAll('.candle-flame:not(.out)').length;
+      if (remaining === 0) {
+        wishMessage.classList.remove('hidden');
+        cakeInstruction.textContent = 'Every candle is out — your wish is officially on its way!';
+        blowAllBtn.classList.add('hidden');
+        relightBtn.classList.remove('hidden');
+        launchConfetti(160);
+      }
+    }
+
+    function extinguishCandle(btn) {
+      const flame = btn.querySelector('.candle-flame');
+      const smoke = btn.querySelector('.smoke-puff');
+      if (flame && !flame.classList.contains('out')) {
+        flame.classList.add('out');
+        if (smoke) {
+          smoke.classList.remove('puff');
+          void smoke.offsetWidth; // trigger reflow to restart animation
+          smoke.classList.add('puff');
+        }
+        checkAllCandlesOut();
+      }
+    }
+
+    candleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => extinguishCandle(btn));
+    });
+
+    blowAllBtn.addEventListener('click', () => {
+      candleBtns.forEach((btn, idx) => {
+        setTimeout(() => extinguishCandle(btn), idx * 140);
+      });
+    });
+
+    relightBtn.addEventListener('click', () => {
+      document.querySelectorAll('.candle-flame').forEach((f) => f.classList.remove('out'));
+      wishMessage.classList.add('hidden');
+      cakeInstruction.textContent = 'Close your eyes, make a wish, and tap each glowing candle to blow it out!';
+      relightBtn.classList.add('hidden');
+      blowAllBtn.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
